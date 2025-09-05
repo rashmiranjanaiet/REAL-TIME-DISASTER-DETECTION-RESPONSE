@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Disaster Detection & Response</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">REAL TIME DISASTER DETECTION & RESPONSE</h1>
+                <div class="header-layout">
+                    <div class="left-content">
+                        <p class="subtitle">Real-Time Disaster Detection & Response</p>
+                        <p class="description">
+                            is a worldwide cooperation framework uniting governments, organizations, and disaster managers. 
+                            It provides live monitoring and alerts for natural, health, technological, and human-made disasters. 
+                            The mission is to improve rapid information exchange, coordination, and response in the first hours 
+                            after sudden-onset disasters.
+                        </p>
+                    </div>
+                    <div class="right-content">
+                        <div class="world-map-container">
+                            <div class="satellite-overlay">
+                                <div class="satellite-icon">🛰️</div>
+                                <div class="pulse-ring"></div>
+                            </div>
+                            <div class="world-map">🌍</div>
+                            <div class="alert-text">
+                                <div class="global-alert">GLOBAL DISASTER ALERT</div>
+                                <div class="prevent-text">AND PREVENT</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Latest News Alert -->
+        <div class="news-alert" onclick="openEmergencyPage()">
+            <div class="alert-icon">🚨</div>
+            <div class="alert-content">
+                <span class="highlight-text">Latest News:</span>
+                <span class="news-text">EMSR839 - Earthquake in Afghanistan</span>
+            </div>
+            <div class="alert-arrow">→</div>
+        </div>
+
+        <!-- Live Status Indicator -->
+        <div class="live-status">
+            <div class="live-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <span class="live-text">live from gdacs data</span>
+        </div>
+
+        <!-- Map Description -->
+        <div class="map-description">
+            <p class="animated-text">
+                Map of global disaster alerts in the past 4 days (2025). Information shown does not imply 
+                political opinion or boundary recognition. <strong>In bold: new alerts, worsening events, 
+                or updates with new reports.</strong>
+            </p>
+        </div>
+
+        <!-- Natural Disaster Detection Section -->
+        <section class="disaster-section">
+            <h2 class="section-title">🌍 Natural Disaster Detection</h2>
+            
+            <div class="disaster-grid">
+                <!-- Earthquake Detection -->
+                <div class="disaster-card" onclick="toggleEarthquakeData()">
+                    <div class="card-header">
+                        <h3>Earthquake Detection</h3>
+                        <small>USGS (Latest Earthquakes map)</small>
+                    </div>
+                    <div class="card-content" id="earthquake-content">
+                        <div class="earthquake-list">
+                            <div class="earthquake-item">
+                                <span class="magnitude">4.6</span>
+                                <div class="details">
+                                    <div class="location">135 km SSE of Shimoda, Japan</div>
+                                    <div class="time">2025-09-05 17:51:50 (UTC+05:30)</div>
+                                    <div class="depth">10.0 km</div>
+                                </div>
+                            </div>
+                            <div class="earthquake-item">
+                                <span class="magnitude">4.4</span>
+                                <div class="details">
+                                    <div class="location">297 km ENE of Lospalos, Timor Leste</div>
+                                    <div class="time">2025-09-05 17:35:20 (UTC+05:30)</div>
+                                    <div class="depth">141.5 km</div>
+                                </div>
+                            </div>
+                            <div class="earthquake-item">
+                                <span class="magnitude">4.5</span>
+                                <div class="details">
+                                    <div class="location">5 km NE of Hanyū, Japan</div>
+                                    <div class="time">2025-09-05 17:30:11 (UTC+05:30)</div>
+                                    <div class="depth">69.1 km</div>
+                                </div>
+                            </div>
+                            <div class="more-link" onclick="openUSGSPage(event)">
+                                <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank">
+                                    USGS Magnitude 2.5+ Earthquakes, Past Day
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tsunami Detection -->
+                <div class="disaster-card" onclick="toggleTsunamiData()">
+                    <div class="card-header">
+                        <h3>Tsunami Detection</h3>
+                        <small>live from Tsunami.gov (NOAA / U.S. Tsunami Warning Centers)</small>
+                    </div>
+                    <div class="card-content" id="tsunami-content">
+                        <div class="tsunami-status">
+                            <div class="status-clear">No Tsunami Warning, Advisory, Watch, or Threat.</div>
+                            <div class="earthquake-info">
+                                <h4>Earthquake:</h4>
+                                <p><strong>Magnitude:</strong> 5</p>
+                                <p><strong>Origin Time:</strong> 05/09/2025, 01:24:25</p>
+                                <p><strong>Depth:</strong> 21 mi.</p>
+                                <p><strong>Lat:</strong> 51.8° N <strong>Lon:</strong> 169° W</p>
+                                <p><strong>Location:</strong> 75 miles S of Nikolski, Alaska</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Volcano Eruption Detection -->
+                <div class="disaster-card" onclick="toggleVolcanoData()">
+                    <div class="card-header">
+                        <h3>Volcano Eruption Detection</h3>
+                        <small>live data from Smithsonian / Global Volcanism Program (GVP)</small>
+                    </div>
+                    <div class="card-content" id="volcano-content">
+                        <div class="volcano-data">
+                            <h4>Weekly Report Highlights</h4>
+                            <ul class="volcano-list">
+                                <li>Whakaari/White Island (New Zealand)</li>
+                                <li>Dempo (Indonesia)</li>
+                                <li>Krasheninnikov (Russia)</li>
+                                <li>Bagana (Papua New Guinea)</li>
+                                <li>Karymsky (Russia)</li>
+                            </ul>
+                            <div class="volcano-stats">
+                                <p><strong>Current Eruptions (6 Aug 2025):</strong> 46</p>
+                                <p><strong>Eruptions in 2025 (New/Total):</strong> 16 / 58</p>
+                                <p><strong>Eruptions in 2024 (New/Total):</strong> 31 / 73</p>
+                                <p><strong>Eruptions Avg 2000-2024 (N/T):</strong> 36 / 78</p>
+                            </div>
+                            <div class="more-link" onclick="openVolcanoPage(event)">
+                                <a href="https://volcano.si.edu/" target="_blank">Full Weekly Volcanic Activity Report</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flood Detection -->
+                <div class="disaster-card" onclick="toggleFloodData()">
+                    <div class="card-header">
+                        <h3>Flood Detection</h3>
+                        <small>live data integration</small>
+                    </div>
+                    <div class="card-content" id="flood-content">
+                        <div class="flood-data">
+                            <div class="flood-item" onclick="openFloodDetails(event, 'pakistan')">
+                                <strong>Pakistan (Punjab, KP)</strong> – Sep 2 – ~4M affected, 1.8M displaced, 488+ dead
+                            </div>
+                            <div class="flood-item">
+                                <strong>Pakistan (Ghizer, GB)</strong> – Aug 22 – 9–13 dead, thousands affected
+                            </div>
+                            <div class="flood-item">
+                                <strong>Yemen</strong> – Aug – 100K+ affected
+                            </div>
+                            <div class="flood-item" onclick="openFloodDetails(event, 'africa')">
+                                <strong>West & Central Africa</strong> – Aug – 534 dead, thousands affected
+                            </div>
+                            <div class="flood-item">
+                                <strong>Sudan</strong> – Aug – Thousands displaced/affected
+                            </div>
+                            <div class="flood-item">
+                                <strong>Nigeria (Mokwa)</strong> – May – 500+ dead, 600 missing
+                            </div>
+                            <div class="flood-item">
+                                <strong>India (Kashmir)</strong> – Sep – 10K evacuated
+                            </div>
+                            <div class="flood-item">
+                                <strong>India (Punjab)</strong> – Sep – 1698 villages, ~380K affected
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue with other disaster types... -->
+                <!-- Cyclone/Hurricane Detection -->
+                <div class="disaster-card" onclick="toggleCycloneData()">
+                    <div class="card-header">
+                        <h3>Cyclone/Hurricane Detection</h3>
+                        <small>live from NOAA</small>
+                    </div>
+                    <div class="card-content" id="cyclone-content">
+                        <div class="cyclone-status">
+                            <p>There are no tropical cyclones in the Central Pacific at this time.</p>
+                            <div class="more-link" onclick="openCyclonePage(event)">
+                                <a href="https://www.nhc.noaa.gov/cyclones/?cpac=" target="_blank">
+                                    For more information
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wildfire Detection -->
+                <div class="disaster-card" onclick="toggleWildfireData()">
+                    <div class="card-header">
+                        <h3>Wildfire Detection</h3>
+                        <small class="blinking">NASA FIRMS live</small>
+                    </div>
+                    <div class="card-content" id="wildfire-content">
+                        <div class="wildfire-data">
+                            <div class="wildfire-item" onclick="openWildfireDetails(event, 'california')">
+                                <h4>California — TCU September Lightning Complex (Chinese Camp & Surroundings)</h4>
+                                <p><strong>Location:</strong> Tuolumne & Calaveras counties, northern California</p>
+                                <p><strong>Date:</strong> Ignited early this week (Tuesday onward)</p>
+                                <p><strong>Impact:</strong> Over 13,000 acres scorched; multiple homes and historic buildings destroyed; at least 600 firefighters deployed; no casualties reported so far. Evacuations in place; federal aid mobilized.</p>
+                                <p><strong>Sources:</strong> The Guardian, Reuters</p>
+                            </div>
+                            <div class="wildfire-item">
+                                <h4>Portugal — Wildfires Started by Teenager</h4>
+                                <p><strong>Location:</strong> Seidões, Ardegão, Arnozela regions in Portugal</p>
+                                <p><strong>Date:</strong> Incident reported ~5 days ago</p>
+                                <p><strong>Impact:</strong> Several hectares of forest burned. A 14-year-old boy confessed to starting the blazes, citing academic and social frustrations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add more disaster types following the same pattern -->
+                <!-- I'll continue with the remaining disaster types in the same format -->
+            </div>
+        </section>
+
+        <!-- Biological & Health Disaster Detection -->
+        <section class="disaster-section">
+            <h2 class="section-title">☣️ Biological & Health Disaster Detection</h2>
+            
+            <div class="disaster-card" onclick="togglePandemicData()">
+                <div class="card-header">
+                    <h3>Pandemic/Epidemic Detection</h3>
+                    <small>live from WHO & CDC</small>
+                </div>
+                <div class="card-content" id="pandemic-content">
+                    <div class="pandemic-data">
+                        <h4>🌍 Global Disease Outbreaks – September 5, 2025</h4>
+                        <div class="outbreak-item">
+                            <h5>1. Ebola Virus Disease – Democratic Republic of the Congo</h5>
+                            <p><strong>Location:</strong> Kasai Province</p>
+                            <p><strong>Cases:</strong> 28 suspected cases</p>
+                            <p><strong>Deaths:</strong> 15 deaths, including 4 health workers</p>
+                        </div>
+                        <div class="outbreak-item">
+                            <h5>2. Mpox Outbreak – Africa</h5>
+                            <p><strong>Location:</strong> Multiple countries in Africa</p>
+                            <p><strong>Cases:</strong> Over 34,000 confirmed cases globally</p>
+                            <p><strong>Deaths:</strong> 138 deaths globally</p>
+                        </div>
+                        <div class="outbreak-item">
+                            <h5>3. Cholera Outbreaks – Global</h5>
+                            <p><strong>Location:</strong> Multiple countries worldwide</p>
+                            <p><strong>Status:</strong> Global cholera situation continues to deteriorate in 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industrial & Technological Disaster Detection -->
+        <section class="disaster-section">
+            <h2 class="section-title">☢️ Industrial & Technological Disaster Detection</h2>
+            
+            <div class="disaster-card" onclick="toggleIndustrialData()">
+                <div class="card-header">
+                    <h3>Nuclear/Chemical/Explosion Detection</h3>
+                    <small>live monitoring</small>
+                </div>
+                <div class="card-content" id="industrial-content">
+                    <div class="industrial-data">
+                        <p>As of September 5, 2025, there are no new major nuclear, chemical, or explosion-related accidents reported.</p>
+                        <h4>Recent Historical Incidents:</h4>
+                        <div class="incident-item">
+                            <strong>East Palestine Train Derailment (2023):</strong> A delayed response in deploying the ASPECT sensor plane led to unnecessary venting and burning of vinyl chloride-filled rail cars.
+                        </div>
+                        <div class="incident-item">
+                            <strong>Iran's Nuclear Facilities (2025):</strong> Military strikes on Iran's nuclear facilities resulted in radiological and chemical contamination at the Natanz enrichment plant.
+                        </div>
+                        <div class="more-link" onclick="openIndustrialPage(event)">
+                            <a href="#" target="_blank">For more information</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Human-Made / Security Disaster Detection -->
+        <section class="disaster-section">
+            <h2 class="section-title">🧨 Human-Made / Security Disaster Detection</h2>
+            
+            <div class="disaster-card" onclick="toggleTerrorismData()">
+                <div class="card-header">
+                    <h3>Terrorist/Man-made Disaster Detection</h3>
+                    <small>live from GTD</small>
+                </div>
+                <div class="card-content" id="terrorism-content">
+                    <div class="terrorism-data">
+                        <h4>🧨 Terrorist Attacks (Past 30 Days)</h4>
+                        <div class="attack-item">
+                            <h5>Pahalgam, Jammu & Kashmir, India</h5>
+                            <p><strong>Date:</strong> April 22, 2025</p>
+                            <p><strong>Incident:</strong> Mass shooting targeting Hindu tourists</p>
+                            <p><strong>Casualties:</strong> 26 killed, 20 injured</p>
+                        </div>
+                        <div class="attack-item">
+                            <h5>Quetta, Balochistan, Pakistan</h5>
+                            <p><strong>Date:</strong> September 3, 2025</p>
+                            <p><strong>Incident:</strong> Suicide bombing near political rally</p>
+                            <p><strong>Casualties:</strong> 13 killed, 30 injured</p>
+                        </div>
+                        <div class="more-link" onclick="openGTDPage(event)">
+                            <a href="https://www.start.umd.edu/data-tools/GTD" target="_blank">
+                                For more data from GTD
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
